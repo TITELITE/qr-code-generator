@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QR Code Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>TITELITE QR Code Generator</h1>
+      <p class="muted">Возможность персонализации цвета, размера и границы. Скачивание в PNG/JPG/SVG форматах.</p>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Настройки</h2>
+
+        <label class="label" for="data">Введите текст или ссылку</label>
+        <label class="label" for="data">WPA2/WPA3: WIFI:T:WPA;S:Home_WiFi;P:MySecret123;;</label>
+        <label class="label" for="data">Открытая сеть: WIFI:T:nopass;S:Cafe_Free_WiFi;;</label>
+        <label class="label" for="data">Скрытая сеть: WIFI:T:WPA;S:OfficeNet;P:Pass123;H:true;;</label>
+      
+        <textarea id="data" rows="4" placeholder="Например: https://example.com"></textarea>
+
+        <div class="row">
+          <div class="field">
+            <label class="label" for="fg">Цвет QR Code</label>
+            <input id="fg" type="color" value="#000000" />
+          </div>
+          <div class="field">
+            <label class="label" for="bg">Фон</label>
+            <input id="bg" type="color" value="#ffffff" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="label" for="size">Размер</label>
+            <input id="size" type="range" min="2" max="30" value="8" />
+            <div class="hint"><span id="sizeVal">8</span></div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="border">Граница</label>
+            <input id="border" type="range" min="0" max="20" value="4" />
+            <div class="hint"><span id="borderVal">4</span></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field grow">
+            <label class="label" for="filename">Имя файла</label>
+            <input id="filename" type="text" value="qr code" />
+            <div class="hint">Введите имя файла (по умолчанию: “qr code”)</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btnGenerate" class="btn primary">Сгенерировать</button>
+          <button id="btnPng" class="btn" disabled>Скачать PNG</button>
+          <button id="btnJpg" class="btn" disabled>Скачать JPG</button>
+          <button id="btnSvg" class="btn" disabled>Скачать SVG</button>
+        </div>
+
+        <div id="msg" class="msg" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Превью</h2>
+
+        <div class="previewFrame">
+          <img id="previewImg" alt="QR preview" />
+          <div class="placeholder" id="placeholder">Здесь появится QR-Code</div>
+        </div>
+
+        <p class="muted small">
+          Штрихпунктирная рамка — визуальная граница. Параметр <b>Граница</b> — “тихая зона” самого QR-Code.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer muted">
+      <span>Python: Flask + qrcode + Pillow</span>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
