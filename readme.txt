@@ -1,19 +1,6 @@
-Структура проекта
-qr-web/
-  app.py
-  requirements.txt
-  templates/
-    index.html
-  static/
-    styles.css
-    script.js
-
-# Windows:
-(возможно потребуеться удалить папку .venv)
-
 bach
 
-cd qr-web
+cd qr-code-generator
 
 python -m venv .venv
 python -m .venv\Scripts\activate
